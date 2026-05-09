@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
   :root {
     --bg: #080c10;
     --bg2: #0d1117;
@@ -22,9 +22,9 @@
     --card: rgba(13,17,23,0.9);
     --glow: 0 0 40px rgba(0,200,180,0.08);
   }
-
+ 
   html { scroll-behavior: smooth; }
-
+ 
   body {
     background: var(--bg);
     color: var(--text);
@@ -33,7 +33,7 @@
     line-height: 1.7;
     overflow-x: hidden;
   }
-
+ 
   body::before {
     content: '';
     position: fixed; inset: 0;
@@ -42,7 +42,7 @@
     z-index: 0;
     opacity: 0.4;
   }
-
+ 
   body::after {
     content: '';
     position: fixed; inset: 0;
@@ -53,10 +53,10 @@
     pointer-events: none;
     z-index: 0;
   }
-
+ 
   body.lang-pt .en { display: none !important; }
   body.lang-en .pt { display: none !important; }
-
+ 
   .lang-bar {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -67,7 +67,7 @@
     padding: 14px 40px;
     background: linear-gradient(to bottom, rgba(8,12,16,0.95), transparent);
   }
-
+ 
   .lang-toggle {
     display: flex;
     gap: 4px;
@@ -76,7 +76,7 @@
     border-radius: 6px;
     padding: 3px;
   }
-
+ 
   .lang-btn {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.65rem;
@@ -89,13 +89,13 @@
     color: var(--muted);
     transition: all 0.2s;
   }
-
+ 
   .lang-btn.active {
     background: var(--cyan);
     color: #080c10;
     font-weight: 500;
   }
-
+ 
   /* HERO */
   .hero {
     min-height: 100vh;
@@ -108,7 +108,7 @@
     max-width: 1200px;
     margin: 0 auto;
   }
-
+ 
   .hero-tag {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
@@ -118,7 +118,7 @@
     margin-bottom: 28px;
     text-transform: uppercase;
   }
-
+ 
   .hero-name {
     font-family: 'Syne', sans-serif;
     font-size: clamp(3.5rem, 9vw, 8rem);
@@ -128,9 +128,9 @@
     color: var(--text);
     margin-bottom: 28px;
   }
-
+ 
   .hero-name .accent { color: var(--cyan); }
-
+ 
   .hero-title {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.8rem;
@@ -138,7 +138,7 @@
     color: var(--muted);
     margin-bottom: 24px;
   }
-
+ 
   .hero-bio {
     font-size: 1.05rem;
     color: var(--muted);
@@ -146,16 +146,16 @@
     line-height: 1.8;
     margin-bottom: 40px;
   }
-
+ 
   .hero-bio strong { color: var(--text); font-weight: 400; }
-
+ 
   .hero-ctas {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
     align-items: center;
   }
-
+ 
   .btn {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
@@ -170,21 +170,21 @@
     align-items: center;
     gap: 6px;
   }
-
+ 
   .btn-primary {
     background: var(--cyan);
     color: #080c10;
     font-weight: 500;
   }
   .btn-primary:hover { background: var(--cyan2); transform: translateY(-1px); }
-
+ 
   .btn-outline {
     border: 1px solid var(--border);
     color: var(--muted);
     background: transparent;
   }
   .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
-
+ 
   .scroll-hint {
     margin-top: 60px;
     font-family: 'JetBrains Mono', monospace;
@@ -204,7 +204,7 @@
     background: var(--muted);
     opacity: 0.5;
   }
-
+ 
   section {
     position: relative;
     z-index: 1;
@@ -212,7 +212,7 @@
     max-width: 1200px;
     margin: 0 auto;
   }
-
+ 
   .section-eyebrow {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.65rem;
@@ -222,7 +222,7 @@
     text-transform: uppercase;
     margin-bottom: 14px;
   }
-
+ 
   h2.s-title {
     font-family: 'Syne', sans-serif;
     font-size: clamp(2rem, 5vw, 3.5rem);
@@ -232,14 +232,14 @@
     color: var(--text);
     margin-bottom: 56px;
   }
-
+ 
   h2.s-title em {
     font-style: italic;
     font-family: 'Fraunces', serif;
     font-weight: 300;
     color: var(--cyan);
   }
-
+ 
   .full-divider {
     position: relative;
     z-index: 1;
@@ -247,7 +247,7 @@
     border-top: 1px solid var(--border);
     margin: 0;
   }
-
+ 
   /* ABOUT */
   .about-cols {
     display: grid;
@@ -255,23 +255,23 @@
     gap: 60px;
     align-items: start;
   }
-
+ 
   .about-text p {
     color: var(--muted);
     font-size: 0.97rem;
     margin-bottom: 18px;
     line-height: 1.85;
   }
-
+ 
   .about-text p strong { color: var(--text); font-weight: 400; }
-
+ 
   .skills-cloud {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 28px;
   }
-
+ 
   .skill-chip {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.62rem;
@@ -285,13 +285,13 @@
   }
   .skill-chip:hover { border-color: var(--cyan); color: var(--cyan); }
   .skill-chip.hi { border-color: rgba(0,200,180,0.35); color: var(--cyan); }
-
+ 
   .about-stats {
     display: flex;
     flex-direction: column;
     gap: 16px;
   }
-
+ 
   .stat-box {
     background: var(--bg2);
     border: 1px solid var(--border);
@@ -300,7 +300,7 @@
     transition: border-color 0.2s;
   }
   .stat-box:hover { border-color: rgba(0,200,180,0.3); }
-
+ 
   .stat-num {
     font-family: 'Syne', sans-serif;
     font-size: 2.4rem;
@@ -309,7 +309,7 @@
     line-height: 1;
     margin-bottom: 4px;
   }
-
+ 
   .stat-lbl {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.6rem;
@@ -318,14 +318,14 @@
     color: var(--muted);
     margin-bottom: 6px;
   }
-
+ 
   .stat-sub {
     font-size: 0.82rem;
     color: var(--muted);
     line-height: 1.5;
     opacity: 0.7;
   }
-
+ 
   /* STACK */
   .stack-section {
     background: var(--bg2);
@@ -334,13 +334,13 @@
     position: relative;
     z-index: 1;
   }
-
+ 
   .stack-section > div {
     max-width: 1200px;
     margin: 0 auto;
     padding: 100px 80px;
   }
-
+ 
   .stack-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -350,16 +350,16 @@
     border-radius: 8px;
     overflow: hidden;
   }
-
+ 
   .stack-card {
     background: var(--bg2);
     padding: 24px;
     transition: background 0.2s;
   }
   .stack-card:hover { background: var(--bg3); }
-
+ 
   .stack-icon { font-size: 1.3rem; margin-bottom: 10px; }
-
+ 
   .stack-name {
     font-family: 'Syne', sans-serif;
     font-size: 0.88rem;
@@ -367,7 +367,7 @@
     color: var(--text);
     margin-bottom: 4px;
   }
-
+ 
   .stack-detail {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.6rem;
@@ -375,10 +375,10 @@
     line-height: 1.6;
     opacity: 0.7;
   }
-
+ 
   /* PROJECTS */
   .proj-list { display: flex; flex-direction: column; }
-
+ 
   .proj-row {
     border-top: 1px solid var(--border);
     padding: 40px 0;
@@ -388,7 +388,7 @@
     align-items: start;
   }
   .proj-row:last-child { border-bottom: 1px solid var(--border); }
-
+ 
   .proj-num {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.65rem;
@@ -396,7 +396,7 @@
     opacity: 0.4;
     padding-top: 4px;
   }
-
+ 
   .proj-cat {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.6rem;
@@ -406,7 +406,7 @@
     opacity: 0.7;
     margin-bottom: 8px;
   }
-
+ 
   .proj-title {
     font-family: 'Syne', sans-serif;
     font-size: 1.35rem;
@@ -415,7 +415,7 @@
     margin-bottom: 12px;
     line-height: 1.2;
   }
-
+ 
   .proj-desc {
     font-size: 0.88rem;
     color: var(--muted);
@@ -423,7 +423,7 @@
     line-height: 1.8;
     margin-bottom: 12px;
   }
-
+ 
   .proj-insight {
     font-size: 0.82rem;
     color: var(--muted);
@@ -433,9 +433,9 @@
     padding-left: 12px;
     border-left: 2px solid rgba(0,200,180,0.2);
   }
-
+ 
   .proj-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-
+ 
   .proj-chip {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.58rem;
@@ -445,7 +445,7 @@
     border: 1px solid rgba(0,200,180,0.12);
     color: var(--muted);
   }
-
+ 
   /* EXPERIENCE */
   .exp-section {
     background: var(--bg2);
@@ -454,15 +454,15 @@
     position: relative;
     z-index: 1;
   }
-
+ 
   .exp-section > div {
     max-width: 1200px;
     margin: 0 auto;
     padding: 100px 80px;
   }
-
+ 
   .exp-list { display: flex; flex-direction: column; }
-
+ 
   .exp-item {
     border-top: 1px solid var(--border);
     padding: 40px 0;
@@ -472,7 +472,7 @@
     align-items: start;
   }
   .exp-item:last-child { border-bottom: 1px solid var(--border); }
-
+ 
   .exp-dates {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.65rem;
@@ -481,7 +481,7 @@
     opacity: 0.6;
     margin-bottom: 6px;
   }
-
+ 
   .exp-company {
     font-family: 'Syne', sans-serif;
     font-size: 0.9rem;
@@ -491,14 +491,14 @@
     text-transform: uppercase;
     margin-bottom: 4px;
   }
-
+ 
   .exp-loc {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.6rem;
     color: var(--muted);
     opacity: 0.5;
   }
-
+ 
   .current-pill {
     display: inline-flex;
     align-items: center;
@@ -514,7 +514,7 @@
     background: rgba(0,200,180,0.07);
     margin-bottom: 12px;
   }
-
+ 
   .current-pill::before {
     content: '';
     width: 5px; height: 5px;
@@ -522,12 +522,12 @@
     background: var(--cyan);
     animation: blink 2s ease-in-out infinite;
   }
-
+ 
   @keyframes blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.2; }
   }
-
+ 
   .exp-role {
     font-family: 'Syne', sans-serif;
     font-size: 1rem;
@@ -535,16 +535,16 @@
     color: var(--cyan);
     margin-bottom: 12px;
   }
-
+ 
   .exp-desc {
     font-size: 0.87rem;
     color: var(--muted);
     line-height: 1.85;
     margin-bottom: 16px;
   }
-
+ 
   .exp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-
+ 
   .exp-chip {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.58rem;
@@ -554,14 +554,14 @@
     border: 1px solid var(--border);
     color: var(--muted);
   }
-
+ 
   /* EDUCATION */
   .edu-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
-
+ 
   .edu-card {
     background: var(--bg2);
     border: 1px solid var(--border);
@@ -570,7 +570,7 @@
     transition: border-color 0.2s;
   }
   .edu-card:hover { border-color: rgba(0,200,180,0.3); }
-
+ 
   .edu-status {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.6rem;
@@ -581,7 +581,7 @@
     margin-bottom: 14px;
   }
   .edu-status.live { color: var(--cyan); opacity: 0.8; }
-
+ 
   .edu-degree {
     font-family: 'Syne', sans-serif;
     font-size: 1.05rem;
@@ -590,9 +590,9 @@
     line-height: 1.3;
     margin-bottom: 6px;
   }
-
+ 
   .edu-school { font-size: 0.82rem; color: var(--muted); opacity: 0.7; }
-
+ 
   /* CONTACT */
   .contact-wrap {
     position: relative;
@@ -602,7 +602,7 @@
     padding: 100px 80px;
     text-align: center;
   }
-
+ 
   .contact-wrap p {
     font-size: 0.92rem;
     color: var(--muted);
@@ -610,14 +610,14 @@
     margin: 0 auto 36px;
     line-height: 1.8;
   }
-
+ 
   .contact-links {
     display: flex;
     justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
   }
-
+ 
   footer {
     position: relative;
     z-index: 1;
@@ -625,7 +625,7 @@
     padding: 24px 80px;
     text-align: center;
   }
-
+ 
   footer p {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.62rem;
@@ -633,12 +633,12 @@
     opacity: 0.4;
     letter-spacing: 0.06em;
   }
-
+ 
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(18px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-
+ 
   .hero > * { animation: fadeUp 0.65s ease both; opacity: 0; }
   .hero-tag    { animation-delay: 0.05s; }
   .hero-name   { animation-delay: 0.15s; }
@@ -646,7 +646,7 @@
   .hero-bio    { animation-delay: 0.35s; }
   .hero-ctas   { animation-delay: 0.45s; }
   .scroll-hint { animation-delay: 0.6s; }
-
+ 
   @media (max-width: 900px) {
     .hero, section { padding: 80px 28px; }
     .stack-section > div, .exp-section > div, .contact-wrap { padding: 80px 28px; }
@@ -659,14 +659,14 @@
 </style>
 </head>
 <body class="lang-pt">
-
+ 
 <div class="lang-bar">
   <div class="lang-toggle">
     <button class="lang-btn active" id="btn-pt" onclick="setLang('pt')">PT</button>
     <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
   </div>
 </div>
-
+ 
 <!-- HERO -->
 <div class="hero">
   <p class="hero-tag">
@@ -695,9 +695,9 @@
     <span class="en">Scroll to explore</span>
   </p>
 </div>
-
+ 
 <hr class="full-divider" />
-
+ 
 <!-- ABOUT -->
 <section id="about">
   <p class="section-eyebrow"><span class="pt">perfil</span><span class="en">profile</span></p>
@@ -758,9 +758,9 @@
     </div>
   </div>
 </section>
-
+ 
 <hr class="full-divider" />
-
+ 
 <!-- STACK -->
 <div class="stack-section">
   <div>
@@ -793,12 +793,6 @@
         <div class="stack-name">Microsoft Sentinel</div>
         <div class="stack-detail pt">SIEM · KQL · Analytics Rules<br>Workbooks · SOAR</div>
         <div class="stack-detail en">SIEM · KQL · Analytics Rules<br>Workbooks · SOAR</div>
-      </div>
-      <div class="stack-card">
-        <div class="stack-icon">🐝</div>
-        <div class="stack-name">Wazuh</div>
-        <div class="stack-detail pt">SIEM/XDR · Integridade de Arquivos<br>Regras · Detecção de Ameaças</div>
-        <div class="stack-detail en">SIEM/XDR · File Integrity<br>Rules · Threat Detection</div>
       </div>
       <div class="stack-card">
         <div class="stack-icon">☁️</div>
@@ -837,12 +831,6 @@
         <div class="stack-detail en">Segmentation policies · VLANs · VRF<br>Network access control</div>
       </div>
       <div class="stack-card">
-        <div class="stack-icon">👤</div>
-        <div class="stack-name">JumpCloud</div>
-        <div class="stack-detail pt">IAM · Diretório · SSO<br>Gestão de Dispositivos</div>
-        <div class="stack-detail en">IAM · Directory · SSO<br>Device Management</div>
-      </div>
-      <div class="stack-card">
         <div class="stack-icon">🎯</div>
         <div class="stack-name">MITRE ATT&amp;CK</div>
         <div class="stack-detail pt">Mapeamento de Ameaças · Perfil de TTPs<br>Análise de Lacunas · Cobertura de Detecção</div>
@@ -869,7 +857,7 @@
     </div>
   </div>
 </div>
-
+ 
 <!-- PROJECTS -->
 <section id="projects">
   <p class="section-eyebrow"><span class="pt">projetos selecionados</span><span class="en">selected projects</span></p>
@@ -965,7 +953,7 @@
     </div>
   </div>
 </section>
-
+ 
 <!-- EXPERIENCE -->
 <div class="exp-section" id="experience">
   <div>
@@ -975,7 +963,7 @@
       <span class="en">Where I've <em>operated.</em></span>
     </h2>
     <div class="exp-list">
-
+ 
       <!-- BRADESCO -->
       <div class="exp-item">
         <div>
@@ -992,8 +980,26 @@
             <span class="pt">Cyber Security Engineer II — Segurança de Rede e Comunicação</span>
             <span class="en">Cyber Security Engineer II — Network &amp; Communication Security</span>
           </div>
-          <p class="exp-desc pt">Atuação na Segurança de Rede e Comunicação, com foco em monitoramento contínuo da postura de segurança e detecção de ameaças em ambientes corporativos complexos. Monitoramento de tráfego e comportamento de rede via sensores de NDR e IPS, analisando fluxos north–south e east–west para identificar exposições, acessos indevidos e desvios comportamentais. Análise de comunicações entre segmentos de rede, apoiando iniciativas de microsegmentação e Zero Trust. Desenvolvimento e evolução de playbooks de resposta a incidentes, incluindo bloqueio de IOCs, regras temporárias e ações de isolamento. Produção de relatórios técnicos com recomendações de tuning, lições aprendidas e insumos para revisão de políticas de segurança. Construção de métricas operacionais e automações para coleta de dados via APIs.</p>
-          <p class="exp-desc en">Working in Network and Communication Security, focused on continuous security posture monitoring and threat detection in complex corporate environments. Traffic and network behavior monitoring via NDR and IPS sensors, analyzing north–south and east–west flows to identify exposures, unauthorized access, and behavioral deviations. Network segment communication analysis supporting microsegmentation and Zero Trust initiatives. Development of incident response playbooks including IOC blocking, temporary rules, and isolation actions. Technical report production with tuning recommendations, lessons learned, and policy review inputs. Building operational metrics and API-based automations for data collection and reporting.</p>
+          <p class="exp-desc pt">Atuo na Segurança de Rede e Comunicação, com foco em monitoramento contínuo da postura de segurança e detecção de ameaças em ambientes corporativos complexos.<br><br>
+          <strong>Principais responsabilidades:</strong><br>
+          Monitoramento de tráfego e comportamento de rede via sensores de NDR e IPS, analisando fluxos north–south e east–west para identificar exposições, acessos indevidos e desvios comportamentais<br>
+          Análise de comunicações entre segmentos de rede, apoiando iniciativas de microsegmentação e Zero Trust<br>
+          Desenvolvimento e evolução de playbooks de resposta a incidentes, incluindo bloqueio de IOCs, regras temporárias e ações de isolamento<br>
+          Produção de relatórios técnicos com recomendações de tuning, lições aprendidas e insumos para revisão de políticas de segurança<br>
+          Construção de métricas operacionais para acompanhar volume de alertas, recorrências e eficiência dos controles<br>
+          Desenvolvimento de automações para coleta de dados e geração de relatórios via APIs<br>
+          Apoio a auditorias e revisões técnicas com evidências de inspeção de tráfego e aderência a padrões<br><br>
+          <strong>Stack &amp; conhecimentos:</strong> NDR · IPS · Threat Detection · IOC · Incident Response · Segmentação de Rede · Zero Trust · BGP · OSPF · SD-WAN · SASE · VLANs · VRF · Firewalls · NAC</p>
+          <p class="exp-desc en">Atuo na Segurança de Rede e Comunicação, com foco em monitoramento contínuo da postura de segurança e detecção de ameaças em ambientes corporativos complexos.<br><br>
+          <strong>Principais responsabilidades:</strong><br>
+          Monitoramento de tráfego e comportamento de rede via sensores de NDR e IPS, analisando fluxos north–south e east–west para identificar exposições, acessos indevidos e desvios comportamentais<br>
+          Análise de comunicações entre segmentos de rede, apoiando iniciativas de microsegmentação e Zero Trust<br>
+          Desenvolvimento e evolução de playbooks de resposta a incidentes, incluindo bloqueio de IOCs, regras temporárias e ações de isolamento<br>
+          Produção de relatórios técnicos com recomendações de tuning, lições aprendidas e insumos para revisão de políticas de segurança<br>
+          Construção de métricas operacionais para acompanhar volume de alertas, recorrências e eficiência dos controles<br>
+          Desenvolvimento de automações para coleta de dados e geração de relatórios via APIs<br>
+          Apoio a auditorias e revisões técnicas com evidências de inspeção de tráfego e aderência a padrões<br><br>
+          <strong>Stack &amp; conhecimentos:</strong> NDR · IPS · Threat Detection · IOC · Incident Response · Segmentação de Rede · Zero Trust · BGP · OSPF · SD-WAN · SASE · VLANs · VRF · Firewalls · NAC</p>
           <div class="exp-chips">
             <span class="exp-chip">NDR</span>
             <span class="exp-chip">IPS</span>
@@ -1008,7 +1014,7 @@
           </div>
         </div>
       </div>
-
+ 
       <!-- WILL BANK -->
       <div class="exp-item">
         <div>
@@ -1031,7 +1037,7 @@
           </div>
         </div>
       </div>
-
+ 
       <!-- SOFTWALL -->
       <div class="exp-item">
         <div>
@@ -1054,7 +1060,7 @@
           </div>
         </div>
       </div>
-
+ 
       <!-- ICI -->
       <div class="exp-item">
         <div>
@@ -1077,7 +1083,7 @@
           </div>
         </div>
       </div>
-
+ 
       <!-- SELLERSFI -->
       <div class="exp-item">
         <div>
@@ -1101,7 +1107,7 @@
           </div>
         </div>
       </div>
-
+ 
       <!-- GRAN CURSOS -->
       <div class="exp-item">
         <div>
@@ -1124,11 +1130,11 @@
           </div>
         </div>
       </div>
-
+ 
     </div>
   </div>
 </div>
-
+ 
 <!-- EDUCATION -->
 <section id="education">
   <p class="section-eyebrow"><span class="pt">formação</span><span class="en">education</span></p>
@@ -1153,7 +1159,7 @@
     </div>
   </div>
 </section>
-
+ 
 <!-- CONTACT -->
 <div class="contact-wrap" id="contact">
   <p class="section-eyebrow" style="text-align:center;"><span class="pt">contato</span><span class="en">contact</span></p>
@@ -1168,11 +1174,11 @@
     <a href="https://www.linkedin.com/in/nayane-santos-da-luz/" class="btn btn-outline">↗ LinkedIn</a>
   </div>
 </div>
-
+ 
 <footer>
   <p>Nayane Luz · Security Engineer · Brazil · Open to remote · Brasil · Remoto · 2026</p>
 </footer>
-
+ 
 <script>
   function setLang(lang) {
     document.body.className = 'lang-' + lang;
