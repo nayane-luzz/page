@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nayane Luz · CSIRT &amp; CTI Security Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1117;
+    --bg3: #111820;
+    --border: rgba(0,200,180,0.12);
+    --cyan: #00c8b4;
+    --cyan2: #00e5d0;
+    --gold: #e8c97a;
+    --text: #d4dde8;
+    --muted: #6b7a8d;
+    --card: rgba(13,17,23,0.9);
+    --glow: 0 0 40px rgba(0,200,180,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,180,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,180,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body.lang-pt .en { display: none !important; }
+  body.lang-en .pt { display: none !important; }
+
+  .lang-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 14px 40px;
+    background: linear-gradient(to bottom, rgba(8,12,16,0.95), transparent);
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 4px;
+    background: rgba(0,200,180,0.06);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px;
+  }
+
+  .lang-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--cyan);
+    color: #080c10;
+    font-weight: 500;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 80px 80px;
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    opacity: 0.7;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .hero-name .accent { color: var(--cyan); }
+
+  .hero-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .hero-bio {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .hero-bio strong { color: var(--text); font-weight: 400; }
+
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    padding: 12px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: #080c10;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: var(--cyan2); transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .scroll-hint {
+    margin-top: 60px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    opacity: 0.5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scroll-hint::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--muted);
+    opacity: 0.5;
+  }
+
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    opacity: 0.6;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  h2.s-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 56px;
+  }
+
+  h2.s-title em {
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    color: var(--cyan);
+  }
+
+  .full-divider {
+    position: relative;
+    z-index: 1;
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ABOUT */
+  .about-cols {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 0.97rem;
+    margin-bottom: 18px;
+    line-height: 1.85;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 400; }
+
+  .skills-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .skill-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(0,200,180,0.15);
+    color: var(--muted);
+    background: rgba(0,200,180,0.04);
+    transition: all 0.15s;
+  }
+  .skill-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+  .skill-chip.hi { border-color: rgba(0,200,180,0.35); color: var(--cyan); }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stat-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .stat-box:hover { border-color: rgba(0,200,180,0.3); }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--cyan);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .stat-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+    opacity: 0.7;
+  }
+
+  /* STACK */
+  .stack-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .stack-section > div {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 80px;
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .stack-card {
+    background: var(--bg2);
+    padding: 24px;
+    transition: background 0.2s;
+  }
+  .stack-card:hover { background: var(--bg3); }
+
+  .stack-icon { font-size: 1.3rem; margin-bottom: 10px; }
+
+  .stack-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .stack-detail {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    line-height: 1.6;
+    opacity: 0.7;
+  }
+
+  /* PROJECTS */
+  .proj-list { display: flex; flex-direction: column; }
+
+  .proj-row {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .proj-row:last-child { border-bottom: 1px solid var(--border); }
+
+  .proj-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    opacity: 0.4;
+    padding-top: 4px;
+  }
+
+  .proj-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+
+  .proj-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .proj-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    max-width: 660px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  .proj-insight {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+    opacity: 0.6;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 2px solid rgba(0,200,180,0.2);
+  }
+
+  .proj-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .proj-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgba(0,200,180,0.06);
+    border: 1px solid rgba(0,200,180,0.12);
+    color: var(--muted);
+  }
+
+  /* EXPERIENCE */
+  .exp-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .exp-section > div {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 80px;
+  }
+
+  .exp-list { display: flex; flex-direction: column; }
+
+  .exp-item {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+
+  .exp-dates {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    opacity: 0.6;
+    margin-bottom: 6px;
+  }
+
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .exp-loc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  .current-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,200,180,0.3);
+    color: var(--cyan);
+    background: rgba(0,200,180,0.07);
+    margin-bottom: 12px;
+  }
+
+  .current-pill::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cyan);
+    margin-bottom: 12px;
+  }
+
+  .exp-desc {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.85;
+    margin-bottom: 16px;
+  }
+
+  .exp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .exp-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgba(13,17,23,0.8);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .edu-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: rgba(0,200,180,0.3); }
+
+  .edu-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.6;
+    margin-bottom: 14px;
+  }
+  .edu-status.live { color: var(--cyan); opacity: 0.8; }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .edu-school { font-size: 0.82rem; color: var(--muted); opacity: 0.7; }
+
+  /* CONTACT */
+  .contact-wrap {
+    position: relative;
+    z-index: 1;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 100px 80px;
+    text-align: center;
+  }
+
+  .contact-wrap p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    max-width: 440px;
+    margin: 0 auto 36px;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 24px 80px;
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    opacity: 0.4;
+    letter-spacing: 0.06em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * { animation: fadeUp 0.65s ease both; opacity: 0; }
+  .hero-tag    { animation-delay: 0.05s; }
+  .hero-name   { animation-delay: 0.15s; }
+  .hero-title  { animation-delay: 0.25s; }
+  .hero-bio    { animation-delay: 0.35s; }
+  .hero-ctas   { animation-delay: 0.45s; }
+  .scroll-hint { animation-delay: 0.6s; }
+
+  @media (max-width: 900px) {
+    .hero, section { padding: 80px 28px; }
+    .stack-section > div, .exp-section > div, .contact-wrap { padding: 80px 28px; }
+    .about-cols { grid-template-columns: 1fr; gap: 40px; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .proj-row { grid-template-columns: 36px 1fr; }
+    footer { padding: 24px 28px; }
+  }
+</style>
+</head>
+<body class="lang-pt">
+
+<div class="lang-bar">
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-pt" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-tag">
+    <span class="pt">CSIRT · CTI · Blue Team — Brasil</span>
+    <span class="en">CSIRT · CTI · Blue Team — Brazil</span>
+  </p>
+  <h1 class="hero-name">Nayane <span class="accent">Luz.</span></h1>
+  <p class="hero-title">Cyber Security Engineer | Threat Intelligence | CSIRT</p>
+  <p class="hero-bio">
+    <span class="pt">Cyber Security Engineer com mais de 8 anos em TI — resposta a incidentes, inteligência de ameaças, operações CSIRT/SOC e engenharia de detecção em ambientes regulados. Reduzo MTTR, elimino ruído e construo detecções que importam.</span>
+    <span class="en">Cyber Security Engineer with 8+ years in IT — incident response, threat intelligence, CSIRT/SOC operations, and detection engineering in regulated environments. I reduce MTTR, eliminate noise, and make detections that matter.</span>
+  </p>
+  <div class="hero-ctas">
+    <a href="https://wa.me/5541997661720" class="btn btn-primary">
+      <span class="pt">✉ Fale comigo</span>
+      <span class="en">✉ Get in touch</span>
+    </a>
+    <a href="https://www.linkedin.com/in/nayane-santos-da-luz/" class="btn btn-outline">↗ LinkedIn</a>
+    <a href="#projects" class="btn btn-outline">
+      <span class="pt">Ver projetos ↓</span>
+      <span class="en">View projects ↓</span>
+    </a>
+  </div>
+  <p class="scroll-hint">
+    <span class="pt">Role para explorar</span>
+    <span class="en">Scroll to explore</span>
+  </p>
+</div>
+
+<hr class="full-divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-eyebrow"><span class="pt">perfil</span><span class="en">profile</span></p>
+  <h2 class="s-title">
+    <span class="pt">Da base em infraestrutura <br>às operações de <em>CSIRT &amp; CTI.</em></span>
+    <span class="en">From infrastructure roots <br>to <em>CSIRT &amp; CTI</em> operations.</span>
+  </h2>
+  <div class="about-cols">
+    <div class="about-text">
+      <p class="pt">Mais de <strong>8 anos de experiência em Tecnologia da Informação</strong>, com atuação em engenharia de cibersegurança, análise de incidentes, Cyber Threat Analysis e operações CSIRT/SOC. Realizo investigações e resposta a incidentes, reduzindo o MTTR por meio de correlação avançada de logs e playbooks automatizados.</p>
+      <p class="en">Over <strong>8 years of experience in Information Technology</strong>, with a focus on cybersecurity engineering, cyber incident analysis, Cyber Threat Analysis, and CSIRT/SOC operations. I conduct investigations and incident response, reducing MTTR through advanced log correlation and automated response playbooks.</p>
+      <p class="pt">Experiência em análise de tráfego de rede (pcap/Wireshark), redes e protocolos (TCP/IP, DNS, HTTP/S, SMTP) e análise de logs de sistemas, proxies e gateways. Conhecimento sólido em TTPs, framework <strong>MITRE ATT&amp;CK</strong> e Cyber Kill Chain. Triagem e enriquecimento de IOCs — hashes, domínios, IPs, URLs, certificados e YARA.</p>
+      <p class="en">Experienced in network traffic analysis (pcap/Wireshark), networking and protocols (TCP/IP, DNS, HTTP/S, SMTP), and log analysis from systems, proxies, and gateways. Strong knowledge in TTPs, <strong>MITRE ATT&amp;CK</strong> and Cyber Kill Chain frameworks. IOC triage and enrichment — hashes, domains, IPs, URLs, certificates, and YARA rules.</p>
+      <p class="pt">Produção de relatórios técnicos e estratégicos, incluindo pós-incidente. Coleta, análise e correlação de inteligência de ameaças (IoCs e TTPs) para apoiar SOC/CSIRT &amp; CTI — takedown, mapeamento MITRE, rastreio de threat actors. Atuação em ambientes regulados (<strong>BACEN, LGPD, PCI-DSS</strong>), com foco em fraudes, crimes financeiros e ameaças avançadas.</p>
+      <p class="en">Production of technical and strategic reports, including post-incident reports. Collection, analysis, and correlation of threat intelligence (IoCs and TTPs) to support SOC/CSIRT &amp; CTI in detection and incident response — takedown, MITRE mapping, threat actor tracking. Operation in regulated environments (<strong>BACEN, LGPD, PCI-DSS</strong>), with a strong focus on fraud, financial crime, and advanced threats.</p>
+      <p class="pt">Engenharia de detecção: criação e ajuste de alertas e use cases em SIEM/EDR — reduzindo falsos positivos e aumentando a eficácia da detecção baseada em risco. Linguagens de query: SPL, FQL, KQL. Scripting para automação e análise: <strong>Python, Bash, PowerShell</strong>. Experiência com IA/LLMs aplicados à triagem e enriquecimento de inteligência. Integração via APIs, playbooks de SOAR e pipelines de ingestão para SIEM, EDR e Cloud.</p>
+      <p class="en">Detection engineering: creation and tuning of alerts and use cases in SIEM/EDR — reducing false positives and increasing risk-based detection effectiveness. Query languages: SPL, FQL, KQL. Scripting for automation and analysis: <strong>Python, Bash, PowerShell</strong>. Experience with AI/LLMs applied to triage and threat intelligence enrichment. API integrations, SOAR playbooks, and ingestion pipelines for SIEM, EDR, and Cloud.</p>
+      <div class="skills-cloud">
+        <span class="skill-chip hi">Cyber Threat Intelligence (CTI)</span>
+        <span class="skill-chip hi">CSIRT</span>
+        <span class="skill-chip hi">Threat Hunting</span>
+        <span class="skill-chip hi">Incident Response</span>
+        <span class="skill-chip">Detection Engineering</span>
+        <span class="skill-chip">IOC Enrichment</span>
+        <span class="skill-chip">SIEM · EDR · SOAR</span>
+        <span class="skill-chip">SPL · FQL · KQL</span>
+        <span class="skill-chip">Python · Bash · PowerShell</span>
+        <span class="skill-chip">PCAP · Wireshark</span>
+        <span class="skill-chip">MITRE ATT&amp;CK</span>
+        <span class="skill-chip">Cyber Kill Chain</span>
+        <span class="skill-chip">BACEN · LGPD · PCI-DSS</span>
+        <span class="skill-chip">AI/LLM Applied</span>
+        <span class="skill-chip">Windows · Linux</span>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-num">8+</div>
+        <div class="stat-lbl pt">Anos em Tecnologia da Informação</div>
+        <div class="stat-lbl en">Years in Information Technology</div>
+        <div class="stat-sub pt">Infra, redes e engenharia de segurança</div>
+        <div class="stat-sub en">Infrastructure, networks, and security engineering</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">CSIRT</div>
+        <div class="stat-lbl pt">Resposta a Incidentes</div>
+        <div class="stat-lbl en">Incident Response</div>
+        <div class="stat-sub pt">Redução de MTTR, triagem de IOCs e rastreio de threat actors</div>
+        <div class="stat-sub en">MTTR reduction, IOC triage &amp; threat actor tracking</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">SOC·CTI</div>
+        <div class="stat-lbl pt">Operações de Segurança</div>
+        <div class="stat-lbl en">Security Operations</div>
+        <div class="stat-sub pt">Focada em detecção de ameaças, inteligência e resposta a incidentes em escala</div>
+        <div class="stat-sub en">Focused on threat detection, intelligence &amp; incident response at scale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider" />
+
+<!-- STACK -->
+<div class="stack-section">
+  <div>
+    <p class="section-eyebrow"><span class="pt">stack técnico</span><span class="en">technical stack</span></p>
+    <h2 class="s-title">
+      <span class="pt">Ferramentas que <em>opero diariamente.</em></span>
+      <span class="en">Tools I <em>operate daily.</em></span>
+    </h2>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-icon">📡</div>
+        <div class="stack-name">NDR · IPS</div>
+        <div class="stack-detail pt">Monitoramento de tráfego · Fluxos N-S e E-W<br>Detecção de ameaças · Bloqueio de IOCs</div>
+        <div class="stack-detail en">Traffic monitoring · N-S and E-W flows<br>Threat detection · IOC Blocking</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🔍</div>
+        <div class="stack-name">Splunk</div>
+        <div class="stack-detail pt">SIEM · SPL · Regras de Correlação<br>Dashboards · Tuning de Alertas</div>
+        <div class="stack-detail en">SIEM · SPL · Correlation Rules<br>Dashboards · Alert Tuning</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🔴</div>
+        <div class="stack-name">CrowdStrike Falcon</div>
+        <div class="stack-detail pt">EDR · IOAs Customizados<br>Monitoramento de Binários · Regras Comportamentais</div>
+        <div class="stack-detail en">EDR · Custom IOAs<br>Binary Monitoring · Behavioral Rules</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🛡️</div>
+        <div class="stack-name">Microsoft Sentinel</div>
+        <div class="stack-detail pt">SIEM · KQL · Analytics Rules<br>Workbooks · SOAR</div>
+        <div class="stack-detail en">SIEM · KQL · Analytics Rules<br>Workbooks · SOAR</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🐝</div>
+        <div class="stack-name">Wazuh</div>
+        <div class="stack-detail pt">SIEM/XDR · Integridade de Arquivos<br>Regras · Detecção de Ameaças</div>
+        <div class="stack-detail en">SIEM/XDR · File Integrity<br>Rules · Threat Detection</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">☁️</div>
+        <div class="stack-name">AWS</div>
+        <div class="stack-detail pt">CloudTrail · GuardDuty<br>Threat Hunting em Nuvem · IAM</div>
+        <div class="stack-detail en">CloudTrail · GuardDuty<br>Cloud Threat Hunting · IAM</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🌐</div>
+        <div class="stack-name">Cloudflare</div>
+        <div class="stack-detail pt">WAF · Gateway · Segurança DNS<br>Zero Trust · Proteção contra Phishing</div>
+        <div class="stack-detail en">WAF · Gateway · DNS Security<br>Zero Trust · Phishing Protection</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🔒</div>
+        <div class="stack-name">Netskope</div>
+        <div class="stack-detail pt">CASB · SSE · DLP<br>Segurança em Nuvem · Zero Trust</div>
+        <div class="stack-detail en">CASB · SSE · DLP<br>Cloud Security · Zero Trust</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🔀</div>
+        <div class="stack-name">SD-WAN · SASE</div>
+        <div class="stack-detail pt">Redes definidas por software<br>Secure Access Service Edge</div>
+        <div class="stack-detail en">Software-defined networking<br>Secure Access Service Edge</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🗺️</div>
+        <div class="stack-name">BGP · OSPF</div>
+        <div class="stack-detail pt">Protocolos de roteamento · Análise de rotas<br>Detecção de anomalias de rede</div>
+        <div class="stack-detail en">Routing protocols · Route analysis<br>Network anomaly detection</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🧱</div>
+        <div class="stack-name">Firewalls · NAC</div>
+        <div class="stack-detail pt">Políticas de segmentação · VLANs · VRF<br>Controle de acesso à rede</div>
+        <div class="stack-detail en">Segmentation policies · VLANs · VRF<br>Network access control</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">👤</div>
+        <div class="stack-name">JumpCloud</div>
+        <div class="stack-detail pt">IAM · Diretório · SSO<br>Gestão de Dispositivos</div>
+        <div class="stack-detail en">IAM · Directory · SSO<br>Device Management</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🎯</div>
+        <div class="stack-name">MITRE ATT&amp;CK</div>
+        <div class="stack-detail pt">Mapeamento de Ameaças · Perfil de TTPs<br>Análise de Lacunas · Cobertura de Detecção</div>
+        <div class="stack-detail en">Threat Mapping · TTP Profiling<br>Gap Analysis · Detection Coverage</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🕵️</div>
+        <div class="stack-name">Threat Intelligence</div>
+        <div class="stack-detail pt">IOC · Feeds CTI · YARA<br>Rastreio de Campanhas · TIPs</div>
+        <div class="stack-detail en">IOC · CTI Feeds · YARA<br>Campaign Tracking · TIPs</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">🛜</div>
+        <div class="stack-name">Network &amp; Infra</div>
+        <div class="stack-detail pt">TCP/IP · DNS · Wireshark<br>IDS/IPS · Firewalls · pcap</div>
+        <div class="stack-detail en">TCP/IP · DNS · Wireshark<br>IDS/IPS · Firewalls · pcap</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-icon">⚡</div>
+        <div class="stack-name">Automation &amp; SOAR</div>
+        <div class="stack-detail pt">Python · Bash · PowerShell<br>Playbooks · Integrações via API</div>
+        <div class="stack-detail en">Python · Bash · PowerShell<br>Playbooks · API Integrations</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-eyebrow"><span class="pt">projetos selecionados</span><span class="en">selected projects</span></p>
+  <h2 class="s-title">
+    <span class="pt">Detecções que <em>realmente importam.</em></span>
+    <span class="en">Detections that <em>actually matter.</em></span>
+  </h2>
+  <div class="proj-list">
+    <div class="proj-row">
+      <div class="proj-num">01</div>
+      <div>
+        <p class="proj-cat">CSIRT · CTI</p>
+        <h3 class="proj-title">
+          <span class="pt">Automação de Alertas de Campanhas de Phishing</span>
+          <span class="en">Phishing Campaign Alert Automation</span>
+        </h3>
+        <p class="proj-desc pt">Projetei um pipeline automatizado de triagem para alertas de campanhas de phishing, correlacionando IOCs de feeds de CTI com telemetria de e-mail e gateway. O sistema classifica ameaças por padrão de campanha antes do envolvimento do analista — reduzindo volume de falsos positivos e o tempo médio de triagem.</p>
+        <p class="proj-desc en">Designed an automated triage pipeline for phishing campaign alerts, correlating IOCs from CTI feeds with email and gateway telemetry. The system classifies threats by campaign pattern before a human analyst is involved — cutting false positive volume and drastically reducing mean time to triage.</p>
+        <p class="proj-insight pt">Menos falsos positivos significa que analistas focam em ameaças reais — cada minuto economizado na triagem é um minuto ganho na resposta.</p>
+        <p class="proj-insight en">Fewer false positives means analysts spend time on real threats — every minute saved in triage is a minute gained in response.</p>
+        <div class="proj-chips">
+          <span class="proj-chip">Cloudflare Gateway</span>
+          <span class="proj-chip">CTI Feeds</span>
+          <span class="proj-chip">IOC Correlation</span>
+          <span class="proj-chip">Splunk</span>
+          <span class="proj-chip">Alert Automation</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-row">
+      <div class="proj-num">02</div>
+      <div>
+        <p class="proj-cat">Detection Engineering</p>
+        <h3 class="proj-title">
+          <span class="pt">Detecção de Binários Críticos — CrowdStrike Falcon</span>
+          <span class="en">Critical Binary Detection — CrowdStrike Falcon</span>
+        </h3>
+        <p class="proj-desc pt">Desenvolvi lógica de detecção customizada no CrowdStrike Falcon para monitorar e alertar sobre execução de binários de alto risco — incluindo LOLBins e ferramentas abusadas em estágios pós-exploração. As regras são baseadas em técnicas MITRE ATT&amp;CK (Execução, Evasão, Descoberta) e ajustadas por ambiente para minimizar ruído.</p>
+        <p class="proj-desc en">Developed custom detection logic in CrowdStrike Falcon to monitor and alert on the execution of high-risk binaries — including LOLBins and tools commonly abused in post-exploitation stages. Rules are grounded in MITRE ATT&amp;CK techniques (Execution, Defense Evasion, Discovery) and tuned per environment to minimize noise.</p>
+        <p class="proj-insight pt">Atacantes adoram usar ferramentas nativas do sistema. Saber quais binários eles preferem — e detectar exatamente esses — é como se intercepta intrusões antes que escalem.</p>
+        <p class="proj-insight en">Attackers love living off the land. Knowing which binaries they favor — and detecting exactly those — is how you catch intrusions before they escalate.</p>
+        <div class="proj-chips">
+          <span class="proj-chip">CrowdStrike Falcon</span>
+          <span class="proj-chip">Custom IOAs</span>
+          <span class="proj-chip">LOLBins</span>
+          <span class="proj-chip">MITRE ATT&amp;CK</span>
+          <span class="proj-chip">EDR Tuning</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-row">
+      <div class="proj-num">03</div>
+      <div>
+        <p class="proj-cat">Behavioral Detection</p>
+        <h3 class="proj-title">
+          <span class="pt">Detecções Baseadas em Risco de Acesso e Comportamento Anômalo</span>
+          <span class="en">Risk-Based Access &amp; Anomalous Behavior Detections</span>
+        </h3>
+        <p class="proj-desc pt">Construí regras de detecção comportamental focadas em risco de identidade e acesso: viagem impossível, escalada de privilégio fora do horário, indicadores de movimento lateral e desvios de padrão de acesso. A correlação revelou riscos internos e credenciais comprometidas que regras por assinatura jamais capturariam.</p>
+        <p class="proj-desc en">Built behavioral detection rules focused on identity and access risk: impossible travel, off-hours privilege escalation, lateral movement indicators, and access pattern deviations. Correlating identity telemetry with network activity surfaced insider risk and compromised credential scenarios that signature-based rules would miss entirely.</p>
+        <p class="proj-insight pt">O acesso mais perigoso é aquele que parece legítimo. Baselines comportamentais capturam o que assinaturas jamais capturarão.</p>
+        <p class="proj-insight en">The most dangerous access is the one that looks legitimate. Behavioral baselines catch what signatures never will.</p>
+        <div class="proj-chips">
+          <span class="proj-chip">UEBA</span>
+          <span class="proj-chip">Identity Telemetry</span>
+          <span class="proj-chip">Splunk</span>
+          <span class="proj-chip">AWS CloudTrail</span>
+          <span class="proj-chip">Lateral Movement</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-row">
+      <div class="proj-num">04</div>
+      <div>
+        <p class="proj-cat">SIEM Engineering</p>
+        <h3 class="proj-title">
+          <span class="pt">Refinamento de Detecções no Splunk — Maturidade do SOC</span>
+          <span class="en">Splunk Detection Refinement — SOC Maturity Initiative</span>
+        </h3>
+        <p class="proj-desc pt">Liderei revisão sistemática e reescrita das regras de correlação no Splunk para eliminar fadiga de alertas. Apliquei lógica de pontuação de risco, enriquecimento contextual e estratégias de supressão — resultando em fila de alertas mais enxuta, tempos de resposta mais rápidos e redução mensurável de falsos positivos em categorias críticas de detecção.</p>
+        <p class="proj-desc en">Led a systematic review and rewrite of existing Splunk correlation rules to eliminate alert fatigue. Applied risk-scoring logic, contextual enrichment, and suppression strategies — resulting in a leaner alert queue, faster response times, and measurable reduction in false positive rates across critical detection categories.</p>
+        <p class="proj-insight pt">Um SIEM cheio de ruído é um SIEM que falha. Reduzir falsos positivos não é só conforto — é a diferença entre capturar ataques reais e se afogar neles.</p>
+        <p class="proj-insight en">A SIEM full of noise is a SIEM that fails. Reducing false positives isn't just comfort — it's the difference between catching real attacks and drowning in them.</p>
+        <div class="proj-chips">
+          <span class="proj-chip">Splunk</span>
+          <span class="proj-chip">SPL</span>
+          <span class="proj-chip">Risk Scoring</span>
+          <span class="proj-chip">Alert Tuning</span>
+          <span class="proj-chip">Contextual Enrichment</span>
+          <span class="proj-chip">SOC Metrics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div class="exp-section" id="experience">
+  <div>
+    <p class="section-eyebrow"><span class="pt">experiência</span><span class="en">experience</span></p>
+    <h2 class="s-title">
+      <span class="pt">Onde já <em>atuei.</em></span>
+      <span class="en">Where I've <em>operated.</em></span>
+    </h2>
+    <div class="exp-list">
+
+      <!-- BRADESCO -->
+      <div class="exp-item">
+        <div>
+          <div class="exp-dates">mai 2026 — presente</div>
+          <div class="exp-company">Bradesco</div>
+          <div class="exp-loc">Brasil</div>
+        </div>
+        <div>
+          <div class="current-pill">
+            <span class="pt">posição atual</span>
+            <span class="en">current position</span>
+          </div>
+          <div class="exp-role">
+            <span class="pt">Cyber Security Engineer II — Segurança de Rede e Comunicação</span>
+            <span class="en">Cyber Security Engineer II — Network &amp; Communication Security</span>
+          </div>
+          <p class="exp-desc pt">Atuação na Segurança de Rede e Comunicação, com foco em monitoramento contínuo da postura de segurança e detecção de ameaças em ambientes corporativos complexos. Monitoramento de tráfego e comportamento de rede via sensores de NDR e IPS, analisando fluxos north–south e east–west para identificar exposições, acessos indevidos e desvios comportamentais. Análise de comunicações entre segmentos de rede, apoiando iniciativas de microsegmentação e Zero Trust. Desenvolvimento e evolução de playbooks de resposta a incidentes, incluindo bloqueio de IOCs, regras temporárias e ações de isolamento. Produção de relatórios técnicos com recomendações de tuning, lições aprendidas e insumos para revisão de políticas de segurança. Construção de métricas operacionais e automações para coleta de dados via APIs.</p>
+          <p class="exp-desc en">Working in Network and Communication Security, focused on continuous security posture monitoring and threat detection in complex corporate environments. Traffic and network behavior monitoring via NDR and IPS sensors, analyzing north–south and east–west flows to identify exposures, unauthorized access, and behavioral deviations. Network segment communication analysis supporting microsegmentation and Zero Trust initiatives. Development of incident response playbooks including IOC blocking, temporary rules, and isolation actions. Technical report production with tuning recommendations, lessons learned, and policy review inputs. Building operational metrics and API-based automations for data collection and reporting.</p>
+          <div class="exp-chips">
+            <span class="exp-chip">NDR</span>
+            <span class="exp-chip">IPS</span>
+            <span class="exp-chip">Threat Detection</span>
+            <span class="exp-chip">Zero Trust</span>
+            <span class="exp-chip">Microsegmentação</span>
+            <span class="exp-chip">BGP · OSPF</span>
+            <span class="exp-chip">SD-WAN · SASE</span>
+            <span class="exp-chip">VLANs · VRF</span>
+            <span class="exp-chip">Firewalls · NAC</span>
+            <span class="exp-chip">Incident Response</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WILL BANK -->
+      <div class="exp-item">
+        <div>
+          <div class="exp-dates">mar 2025 — abr 2026</div>
+          <div class="exp-company">Will Bank</div>
+          <div class="exp-loc">São Paulo, BR</div>
+        </div>
+        <div>
+          <div class="exp-role">
+            <span class="pt">Analista de Cibersegurança PL — CSIRT · CTI</span>
+            <span class="en">Cybersecurity Analyst PL — CSIRT · CTI</span>
+          </div>
+          <p class="exp-desc pt">Investigação de incidentes de alta severidade em ambientes cloud, Linux, Windows e macOS. Engenharia de detecção com Splunk — alertas, dashboards, runbooks e playbooks. Threat hunting proativo baseado em análise de lacunas MITRE ATT&amp;CK. Operações de CTI: criação de IoCs, mapeamento de TTPs, rastreio de threat actors, relatórios estratégicos e táticos. Automação via Python, Bash e PowerShell. Ambiente regulado (BACEN, LGPD).</p>
+          <p class="exp-desc en">High-severity incident investigation across cloud, Linux, Windows and macOS environments. Detection engineering with Splunk — alerts, dashboards, runbooks and playbooks. Proactive threat hunting based on MITRE ATT&amp;CK gap analysis. CTI operations: IOC creation, TTP mapping, threat actor tracking, strategic and tactical intelligence reports. Automation via Python, Bash and PowerShell. Regulated environment (BACEN, LGPD).</p>
+          <div class="exp-chips">
+            <span class="exp-chip">CSIRT</span>
+            <span class="exp-chip">SOC</span>
+            <span class="exp-chip">Cyber Threat Intelligence (CTI)</span>
+            <span class="exp-chip">Incident Response</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOFTWALL -->
+      <div class="exp-item">
+        <div>
+          <div class="exp-dates">ago 2024 — mar 2025</div>
+          <div class="exp-company">SOFTWALL</div>
+          <div class="exp-loc">Curitiba, BR</div>
+        </div>
+        <div>
+          <div class="exp-role">
+            <span class="pt">Analista de Cibersegurança — Purple Team</span>
+            <span class="en">Cyber Security Analyst — Purple Team</span>
+          </div>
+          <p class="exp-desc pt">Integração de práticas Red e Blue Team para fortalecer a postura de segurança. Pentest e simulações de ataque, desenvolvimento de use cases em SIEM, gestão de EDR e DLP, configuração de políticas IDS/IPS, liderança de resposta a incidentes e investigações forenses. Apresentações executivas e técnicas de SOC e iniciativas de PoC.</p>
+          <p class="exp-desc en">Integrated Red and Blue Team practices to strengthen organizational security posture. Pentest and attack simulations, SIEM use case development, EDR and DLP management, IDS/IPS policy configuration, incident response leadership, and forensic investigations. Delivered executive and technical SOC presentations and PoC initiatives.</p>
+          <div class="exp-chips">
+            <span class="exp-chip">CSIRT</span>
+            <span class="exp-chip">SOC</span>
+            <span class="exp-chip">Threat Hunting</span>
+            <span class="exp-chip">Cyber Threat Intelligence (CTI)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ICI -->
+      <div class="exp-item">
+        <div>
+          <div class="exp-dates">mai 2024 — set 2024</div>
+          <div class="exp-company">Instituto das Cidades Inteligentes</div>
+          <div class="exp-loc">Curitiba, BR</div>
+        </div>
+        <div>
+          <div class="exp-role">
+            <span class="pt">Analista de Segurança da Informação</span>
+            <span class="en">Information Security Analyst</span>
+          </div>
+          <p class="exp-desc pt">Resposta a incidentes, criação de use cases em SIEM, administração de IDS/IPS e firewalls, gestão de EDR e DLP, threat hunting proativo para identificar ameaças emergentes e lacunas na infraestrutura.</p>
+          <p class="exp-desc en">Incident response, SIEM use case creation, IDS/IPS and firewall administration, EDR and DLP management, proactive threat hunting to identify emerging threats and infrastructure gaps.</p>
+          <div class="exp-chips">
+            <span class="exp-chip">SIEM</span>
+            <span class="exp-chip">IDS/IPS</span>
+            <span class="exp-chip">EDR</span>
+            <span class="exp-chip">Threat Hunting</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SELLERSFI -->
+      <div class="exp-item">
+        <div>
+          <div class="exp-dates">nov 2023 — ago 2024</div>
+          <div class="exp-company">SellersFi</div>
+          <div class="exp-loc">Florida, US 🇺🇸</div>
+        </div>
+        <div>
+          <div class="exp-role">
+            <span class="pt">Analista de Cibersegurança</span>
+            <span class="en">Cyber Security Analyst</span>
+          </div>
+          <p class="exp-desc pt">Revisão e implementação de controles de segurança, suporte ao SDLC seguro, monitoramento em tempo real de ataques e intrusões, avaliações de vulnerabilidade e hacking ético, gestão de IAM, resposta a campanhas de phishing e auditorias de segurança. Relatórios para públicos técnicos e executivos.</p>
+          <p class="exp-desc en">IT security controls review and implementation, SDLC security support, real-time monitoring of attacks and intrusions, vulnerability assessments and ethical hacking, IAM management, phishing campaign response, and IT security audits. Delivered reports to both technical and non-technical audiences.</p>
+          <div class="exp-chips">
+            <span class="exp-chip">Vulnerability Assessment</span>
+            <span class="exp-chip">IAM</span>
+            <span class="exp-chip">Pentest</span>
+            <span class="exp-chip">Monitoring</span>
+            <span class="exp-chip">Security Audit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRAN CURSOS -->
+      <div class="exp-item">
+        <div>
+          <div class="exp-dates">abr 2023 — out 2023</div>
+          <div class="exp-company">Gran Cursos Online</div>
+          <div class="exp-loc">Curitiba, BR</div>
+        </div>
+        <div>
+          <div class="exp-role">
+            <span class="pt">Assistente de Infraestrutura e SOC</span>
+            <span class="en">Infrastructure &amp; SOC Assistant</span>
+          </div>
+          <p class="exp-desc pt">Gestão de Active Directory e Azure AD, configuração de VPN, gestão de vulnerabilidades, resposta a incidentes, documentação de infraestrutura e desenvolvimento de políticas de segurança.</p>
+          <p class="exp-desc en">Active Directory and Azure AD management, VPN configuration, vulnerability management, incident response, infrastructure documentation, and security policy development.</p>
+          <div class="exp-chips">
+            <span class="exp-chip">SOC</span>
+            <span class="exp-chip">Infraestrutura</span>
+            <span class="exp-chip">Redes</span>
+            <span class="exp-chip">SysAdmin</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-eyebrow"><span class="pt">formação</span><span class="en">education</span></p>
+  <h2 class="s-title">
+    <span class="pt">Formação <em>acadêmica.</em></span>
+    <span class="en">Academic <em>background.</em></span>
+  </h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-status live pt">Em Andamento · 2025–2026</div>
+      <div class="edu-status live en">In Progress · 2025–2026</div>
+      <div class="edu-degree pt">Pós-Graduação — Cyber Security Defensivo · Blue Team Operations</div>
+      <div class="edu-degree en">Post-Graduation — Defensive Cyber Security · Blue Team Operations</div>
+      <div class="edu-school">FIAP</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-status pt">Concluído · 2023–2025</div>
+      <div class="edu-status en">Completed · 2023–2025</div>
+      <div class="edu-degree pt">Tecnólogo — Redes de Computadores</div>
+      <div class="edu-degree en">Technology Degree — Computer Networks</div>
+      <div class="edu-school">UNOPAR – Universidade Norte do Paraná</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-wrap" id="contact">
+  <p class="section-eyebrow" style="text-align:center;"><span class="pt">contato</span><span class="en">contact</span></p>
+  <h2 class="s-title" style="text-align:center; margin-bottom:20px;">
+    <span class="pt"><em>Vamos conversar.</em></span>
+    <span class="en"><em>Let's talk.</em></span>
+  </h2>
+  <p class="pt">Se ficou interessado ou gostaria de falar comigo, pode me encontrar no LinkedIn ou diretamente pelo WhatsApp.</p>
+  <p class="en">If you're interested or would like to talk to me, you can find me on LinkedIn or reach me directly via WhatsApp.</p>
+  <div class="contact-links">
+    <a href="https://wa.me/5541997661720" class="btn btn-primary">📱 +55 41 99766-1720</a>
+    <a href="https://www.linkedin.com/in/nayane-santos-da-luz/" class="btn btn-outline">↗ LinkedIn</a>
+  </div>
+</div>
+
+<footer>
+  <p>Nayane Luz · Security Engineer · Brazil · Open to remote · Brasil · Remoto · 2026</p>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.className = 'lang-' + lang;
+    document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
